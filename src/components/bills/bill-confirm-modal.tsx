@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/components/primary-button';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
+import { maskBalance, useBalanceVisibility } from '@/contexts/balance-visibility-context';
 import { useTheme } from '@/hooks/use-theme';
 
 export type PaymentAccount = 'main' | 'reward';
@@ -40,6 +41,7 @@ export function BillConfirmModal({
   onProceed,
 }: BillConfirmModalProps) {
   const theme = useTheme();
+  const { isBalanceVisible } = useBalanceVisibility();
   const [useCashback, setUseCashback] = useState(false);
   const [account, setAccount] = useState<PaymentAccount>('main');
 
@@ -153,7 +155,7 @@ export function BillConfirmModal({
                   Main Wallet{' '}
                 </ThemedText>
                 <ThemedText type="small" themeColor="text">
-                  {'(\u20A6200.90)'}
+                  {`(${maskBalance('\u20A6200.90', isBalanceVisible)})`}
                 </ThemedText>
               </View>
               <View
@@ -181,7 +183,7 @@ export function BillConfirmModal({
                 </ThemedText>
                 {showRewardBalance ? (
                   <ThemedText type="small" themeColor="text">
-                    {' (\u20A6300)'}
+                    {` (${maskBalance('\u20A6300', isBalanceVisible)})`}
                   </ThemedText>
                 ) : null}
               </View>

@@ -9,6 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ThemedText } from '@/components/themed-text';
 import { WithdrawCashModal } from '@/components/withdraw-cash-modal';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
+import { maskBalance, useBalanceVisibility } from '@/contexts/balance-visibility-context';
 import { useTheme } from '@/hooks/use-theme';
 
 const REWARD_ACTIVITIES = [
@@ -32,6 +33,7 @@ const REWARD_ACTIVITIES = [
 
 export default function RewardTabScreen() {
   const theme = useTheme();
+  const { isBalanceVisible } = useBalanceVisibility();
   const [withdrawVisible, setWithdrawVisible] = useState(false);
 
   const handleInvite = async () => {
@@ -90,7 +92,7 @@ export default function RewardTabScreen() {
                     Wallet Balance
                   </ThemedText>
                   <ThemedText type="amountHero" themeColor="onPrimary">
-                    {'\u20A63,000'}
+                    {maskBalance('\u20A63,000', isBalanceVisible)}
                   </ThemedText>
                 </View>
                 <View style={[styles.giftBadge]}>
@@ -137,7 +139,7 @@ export default function RewardTabScreen() {
                   Total Earned
                 </ThemedText>
                 <ThemedText type="sectionTitle" themeColor="text">
-                  {'\u20A64,500'}
+                  {maskBalance('\u20A64,500', isBalanceVisible)}
                 </ThemedText>
               </View>
 

@@ -20,6 +20,7 @@ import { PaymentPinModal } from '@/components/airtime/payment-pin-modal';
 import { PrimaryButton } from '@/components/primary-button';
 import { ThemedText } from '@/components/themed-text';
 import { FontFamily, Spacing } from '@/constants/theme';
+import { maskBalance, useBalanceVisibility } from '@/contexts/balance-visibility-context';
 import { useTheme } from '@/hooks/use-theme';
 import {
   getNigerianBanks,
@@ -47,6 +48,7 @@ export function WithdrawCashModal({
   onClose,
 }: WithdrawCashModalProps) {
   const theme = useTheme();
+  const { isBalanceVisible } = useBalanceVisibility();
   const [target, setTarget] = useState<WithdrawTarget>('wallet');
   const [rewardSource, setRewardSource] = useState<RewardSource>('cashback');
   const [amount, setAmount] = useState('');
@@ -341,7 +343,7 @@ export function WithdrawCashModal({
                               {src.label}
                             </ThemedText>
                             <ThemedText type="smallBold" themeColor="text">
-                              {`\u20A6${src.balance.toLocaleString()}`}
+                              {maskBalance(`\u20A6${src.balance.toLocaleString()}`, isBalanceVisible)}
                             </ThemedText>
                           </Pressable>
                         );
@@ -465,7 +467,7 @@ export function WithdrawCashModal({
                       : `${rewardSource === 'cashback' ? 'Cashback' : 'Referral'} Available:`}
                   </ThemedText>
                   <ThemedText type="smallBold" themeColor="promo">
-                    {`\u20A6${maxAvailable.toLocaleString()}`}
+                    {maskBalance(`\u20A6${maxAvailable.toLocaleString()}`, isBalanceVisible)}
                   </ThemedText>
                 </View>
               </View>
@@ -493,7 +495,7 @@ export function WithdrawCashModal({
                         YoData Main Wallet
                       </ThemedText>
                       <ThemedText type="smallBold" themeColor="textSecondary">
-                        {`\u20A6${totalReward.toLocaleString()}`}
+                        {maskBalance(`\u20A6${totalReward.toLocaleString()}`, isBalanceVisible)}
                       </ThemedText>
                     </View>
                   </View>

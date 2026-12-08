@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontFamily: FontFamily.medium,
-    fontSize: 14,
+    fontSize: 12,
     lineHeight: 20,
   },
   default: {
@@ -78,12 +78,12 @@ const styles = StyleSheet.create({
   amountMedium: {
     fontFamily: FontFamily.bold,
     fontSize: 26,
-    lineHeight: 32,
+    lineHeight: 30,
   },
   amountHero: {
     fontFamily: FontFamily.bold,
-    fontSize: 32,
-    lineHeight: 38,
+    fontSize: 26,
+    lineHeight: 30,
   },
   hero: {
     fontFamily: FontFamily.bold,

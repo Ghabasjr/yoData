@@ -13,6 +13,7 @@ import ToastManager from 'toastify-react-native';
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { toastConfig } from '@/components/toast-config';
 import { Colors } from '@/constants/theme';
+import { BalanceVisibilityProvider } from '@/contexts/balance-visibility-context';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -42,32 +43,34 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={navigationTheme}>
-      <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
-        <Stack.Screen name="index" />
-        <Stack.Screen name="rewards" />
-        <Stack.Screen name="signup" />
-        <Stack.Screen name="verify-number" />
-        <Stack.Screen name="set-pin" />
-        <Stack.Screen name="change-login-passcode" />
-        <Stack.Screen name="security" />
-        <Stack.Screen name="notification-settings" />
-        <Stack.Screen name="login" />
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="notifications" />
-        <Stack.Screen name="airtime/index" />
-        <Stack.Screen name="airtime/success" />
-        <Stack.Screen name="airtime2cash/index" />
-        <Stack.Screen name="airtime2cash/success" />
-        <Stack.Screen name="data/index" />
-        <Stack.Screen name="data/success" />
-        <Stack.Screen name="electricity/index" />
-        <Stack.Screen name="electricity/success" />
-        <Stack.Screen name="cable/index" />
-        <Stack.Screen name="cable/success" />
-        <Stack.Screen name="reward-guide" />
-      </Stack>
-      <AnimatedSplashOverlay />
-      <ToastManager config={toastConfig} />
+      <BalanceVisibilityProvider>
+        <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
+          <Stack.Screen name="index" />
+          <Stack.Screen name="rewards" />
+          <Stack.Screen name="signup" />
+          <Stack.Screen name="verify-number" />
+          <Stack.Screen name="set-pin" />
+          <Stack.Screen name="change-login-passcode" />
+          <Stack.Screen name="security" />
+          <Stack.Screen name="notification-settings" />
+          <Stack.Screen name="login" />
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="notifications" />
+          <Stack.Screen name="airtime/index" />
+          <Stack.Screen name="airtime/success" />
+          <Stack.Screen name="airtime2cash/index" />
+          <Stack.Screen name="airtime2cash/success" />
+          <Stack.Screen name="data/index" />
+          <Stack.Screen name="data/success" />
+          <Stack.Screen name="electricity/index" />
+          <Stack.Screen name="electricity/success" />
+          <Stack.Screen name="cable/index" />
+          <Stack.Screen name="cable/success" />
+          <Stack.Screen name="reward-guide" />
+        </Stack>
+        <AnimatedSplashOverlay />
+        <ToastManager config={toastConfig} />
+      </BalanceVisibilityProvider>
     </ThemeProvider>
   );
 }

@@ -12,6 +12,8 @@ export type OnboardingScreenProps = {
   title: string;
   subtitle: string;
   image: ImageSource;
+  imagePosition?: 'bottom left' | 'bottom center' | 'bottom right';
+  imageFullBleed?: boolean;
   currentStep: number;
   totalSteps?: number;
   primaryButtonLabel?: string;
@@ -26,6 +28,8 @@ export function OnboardingScreen({
   title,
   subtitle,
   image,
+  imagePosition = 'bottom left',
+  imageFullBleed = false,
   currentStep,
   totalSteps = 3,
   primaryButtonLabel = 'Next',
@@ -107,9 +111,9 @@ export function OnboardingScreen({
 
             <Image
               source={image}
-              style={styles.heroImage}
+              style={imageFullBleed ? styles.heroImageFullBleed : styles.heroImage}
               contentFit="contain"
-              contentPosition="bottom left"
+              contentPosition={imagePosition}
             />
 
             <LinearGradient
@@ -253,6 +257,12 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '96%',
     zIndex: 2,
+  },
+  heroImageFullBleed: {
+    width: '100%',
+    aspectRatio: 412 / 529,
+    zIndex: 2,
+    transform: [{ translateY: 60 }],
   },
   heroFade: {
     position: 'absolute',

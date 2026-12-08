@@ -12,6 +12,8 @@ export default function OnboardingRewardsScreen() {
       title={'Earn Rewards\nwith YoData'}
       subtitle={'Get cashback and \u20A62 referral rewards\nanytime your referrals use the app.'}
       image={require('@/assets/images/Rectangle 42332.png')}
+      imagePosition="bottom center"
+      imageFullBleed
       currentStep={1}
       totalSteps={3}
       primaryButtonLabel="Get Started"

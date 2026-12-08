@@ -7,6 +7,7 @@ import { NetworkBadge, type NetworkId } from '@/components/airtime/network-badge
 import { PrimaryButton } from '@/components/primary-button';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
+import { maskBalance, useBalanceVisibility } from '@/contexts/balance-visibility-context';
 import { useTheme } from '@/hooks/use-theme';
 
 export type PaymentAccount = 'main' | 'reward';
@@ -29,6 +30,7 @@ export function ConfirmPaymentModal({
   onProceed,
 }: ConfirmPaymentModalProps) {
   const theme = useTheme();
+  const { isBalanceVisible } = useBalanceVisibility();
   const [useCashback, setUseCashback] = useState(false);
   const [account, setAccount] = useState<PaymentAccount>('main');
 
@@ -146,7 +148,7 @@ export function ConfirmPaymentModal({
                   Main Wallet{' '}
                 </ThemedText>
                 <ThemedText type="small" themeColor="text">
-                  ($200.90)
+                  {`(${maskBalance('$200.90', isBalanceVisible)})`}
                 </ThemedText>
               </View>
               <View
@@ -175,7 +177,7 @@ export function ConfirmPaymentModal({
                   Reward Wallet{' '}
                 </ThemedText>
                 <ThemedText type="small" themeColor="text">
-                  ($300)
+                  {`(${maskBalance('$300', isBalanceVisible)})`}
                 </ThemedText>
               </View>
               <View

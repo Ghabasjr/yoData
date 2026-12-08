@@ -11,6 +11,7 @@ import { ServiceIcon } from '@/components/bills/service-icon';
 import { ThemedText } from '@/components/themed-text';
 import { QUICK_SERVICES } from '@/constants/services';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
+import { maskBalance, useBalanceVisibility } from '@/contexts/balance-visibility-context';
 import { useTheme } from '@/hooks/use-theme';
 
 const RECENT_ACTIVITIES = [
@@ -20,6 +21,7 @@ const RECENT_ACTIVITIES = [
 
 export default function DashboardScreen() {
   const theme = useTheme();
+  const { isBalanceVisible, toggleBalanceVisibility } = useBalanceVisibility();
   const [addMoneyVisible, setAddMoneyVisible] = useState(false);
 
   const handleInvite = async () => {
@@ -75,9 +77,27 @@ export default function DashboardScreen() {
                 <ThemedText type="small" themeColor="onPrimaryMuted">
                   Wallet Balance
                 </ThemedText>
-                <ThemedText type="amountHero" themeColor="onPrimary">
-                  {'\u20A63,000'}
-                </ThemedText>
+                <View style={styles.balanceValueRow}>
+                  <ThemedText type="amountHero" themeColor="onPrimary">
+                    {maskBalance('\u20A63,000', isBalanceVisible)}
+                  </ThemedText>
+                  <Pressable
+                    onPress={toggleBalanceVisibility}
+                    accessibilityRole="button"
+                    accessibilityLabel={isBalanceVisible ? 'Hide balances' : 'Show balances'}
+                    hitSlop={8}
+                    style={({ pressed }) => [styles.balanceVisibilityButton, pressed && styles.pressed]}>
+                    <SymbolView
+                      name={{
+                        ios: isBalanceVisible ? 'eye' : 'eye.slash',
+                        android: isBalanceVisible ? 'visibility' : 'visibility_off',
+                        web: isBalanceVisible ? 'visibility' : 'visibility_off',
+                      }}
+                      size={20}
+                      tintColor={theme.onPrimary}
+                    />
+                  </Pressable>
+                </View>
               </View>
               <Pressable
                 onPress={() => setAddMoneyVisible(true)}
@@ -158,7 +178,7 @@ export default function DashboardScreen() {
                   Your Reward
                 </ThemedText>
                 <ThemedText type="amountMedium" themeColor="text">
-                  {'\u20A64,500'}
+                  {maskBalance('\u20A64,500', isBalanceVisible)}
                 </ThemedText>
               </View>
               <Pressable
@@ -337,6 +357,17 @@ const styles = StyleSheet.create({
   walletBalanceBlock: {
     flex: 1,
     gap: Spacing.half,
+  },
+  balanceValueRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+  },
+  balanceVisibilityButton: {
+    minWidth: 20,
+    minHeight: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   addMoneyButton: {
     paddingHorizontal: Spacing.three,

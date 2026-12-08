@@ -1,12 +1,45 @@
 import { Image } from 'expo-image';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { Keyframe, Easing } from 'react-native-reanimated';
+import Animated, { Easing, Keyframe } from 'react-native-reanimated';
 
+import { useTheme } from '@/hooks/use-theme';
 import classes from './animated-icon.module.css';
-const DURATION = 300;
+
+const DURATION = 500;
+const SPLASH_HOLD_MS = 700;
 
 export function AnimatedSplashOverlay() {
-  return null;
+  const theme = useTheme();
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setVisible(false);
+    }, DURATION + SPLASH_HOLD_MS);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (!visible) return null;
+
+  const splashKeyframe = new Keyframe({
+    0: { opacity: 1, transform: [{ scale: 1 }] },
+    55: { opacity: 1, transform: [{ scale: 1.03 }] },
+    100: { opacity: 0, transform: [{ scale: 1.08 }], easing: Easing.out(Easing.cubic) },
+  });
+
+  return (
+    <Animated.View
+      pointerEvents="none"
+      entering={splashKeyframe.delay(SPLASH_HOLD_MS).duration(DURATION)}
+      style={[styles.splashOverlay, { backgroundColor: theme.primary }]}>
+      <Image
+        style={styles.splashLogo}
+        source={require('@/assets/images/Group 54.png')}
+        contentFit="contain"
+      />
+    </Animated.View>
+  );
 }
 
 const keyframe = new Keyframe({
@@ -66,19 +99,26 @@ export function AnimatedIcon() {
       </Animated.View>
 
       <Animated.View style={styles.imageContainer} entering={logoKeyframe.duration(DURATION)}>
-        <Image style={styles.image} source={require('@/assets/images/expo-logo.png')} />
+        <Image
+          style={styles.image}
+          source={require('@/assets/images/Group 54.png')}
+          contentFit="contain"
+        />
       </Animated.View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  splashOverlay: {
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
-    width: '100%',
+    justifyContent: 'center',
     zIndex: 1000,
-    position: 'absolute',
-    top: 128 / 2 + 138,
+  },
+  splashLogo: {
+    width: 180,
+    height: 72,
   },
   imageContainer: {
     justifyContent: 'center',
@@ -97,8 +137,8 @@ const styles = StyleSheet.create({
   },
   image: {
     position: 'absolute',
-    width: 76,
-    height: 71,
+    width: 96,
+    height: 39,
   },
   background: {
     width: 128,
